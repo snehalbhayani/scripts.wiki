@@ -5,3 +5,13 @@ There are major two kinds of graphs which can be created. If one follows the con
     
   Syntactic dependency trees are important for sentence similarity and word sense disambiguation. Hence a graph is prepared which is actually a dependency network made up of dependency trees for each of the sentences in a specified corpus.    
     
+# Issues with NEO4J installation, and usage    
+    
+NEO4J server is a JVM(JAVA) based engine which literally eats into system resources. And the size of the graph affects the performance and the way conversion is to be performed. As far as installation is concerned, the various APIs that would query the graph for word and relationships lookup need to query various graphs. As a single NEO4J server instance can connect to only one graph instance, there has to be a chunk of logic to enable smart switching of graph connected and restarting of NEO4J server.    
+    
+Editing graph(operations like adding words, sentences, relationships etc.) can be a daunting task if the size of the graph crosses a threshold or can be heavily dependent on the system resources.    
+    
+    
+# Practical information regarding NEO4J server and NEO4J client    
+    
+A thin python wrapper is used to interact with the server, wherein the server configuration mostly includes endpoints for interaction, server distribution path and typically the server is hosted on a remote system.    
